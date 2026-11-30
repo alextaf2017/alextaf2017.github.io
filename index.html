@@ -87,10 +87,10 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:32px 0 40px}
     <h2>Tech Stack</h2>
     <p class="muted">Technologies and methods used or explored in my projects.</p>
     <div class="group"><b>Languages</b><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span></div></div>
-    <div class="group"><b>Data &amp; ML libraries</b><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">statsmodels</span><span class="tag">Hugging Face Transformers</span><span class="tag">Optuna</span></div></div>
+    <div class="group"><b>Data &amp; ML libraries</b><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">statsmodels</span><span class="tag">SciPy</span><span class="tag">Hugging Face Transformers</span><span class="tag">Optuna</span><span class="tag">Plotly</span></div></div>
     <div class="group"><b>Data engineering</b><div class="tags"><span class="tag">Apache Spark</span><span class="tag">Apache Iceberg</span><span class="tag">PostgreSQL</span></div></div>
-    <div class="group"><b>Tools</b><div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Linux</span><span class="tag">Jupyter</span></div></div>
-    <div class="group"><b>Methods</b><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Statistical Modelling</span><span class="tag">Bayesian Networks</span><span class="tag">NLP / RAG</span><span class="tag">GLM</span><span class="tag">Model monitoring</span></div></div>
+    <div class="group"><b>Tools</b><div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Linux</span><span class="tag">Jupyter</span><span class="tag">Streamlit</span><span class="tag">GitHub Actions</span></div></div>
+    <div class="group"><b>Methods</b><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Statistical Modelling</span><span class="tag">Bayesian Networks</span><span class="tag">NLP / RAG</span><span class="tag">GLM</span><span class="tag">Model monitoring</span><span class="tag">Portfolio optimization</span><span class="tag">Backtesting</span></div></div>
   </div>
 </section>
 
@@ -148,6 +148,22 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:32px 0 40px}
   <!-- To add a new project: copy one <article class="card more">...</article> block and edit title, text and link. -->
   <article class="card more">
     <div>
+      <h3>ETF Portfolio Backtester</h3>
+      <p class="sub">Allocation strategies on UCITS ETFs with monthly rebalancing, transaction costs and no look-ahead bias</p>
+      <p>A modular Python backtester comparing equal weight, minimum variance and risk parity on six UCITS ETFs listed on Borsa Italiana (EUR), with a live Streamlit dashboard and Telegram alerts scheduled on GitHub Actions.</p>
+      <div class="group"><b>Methods &amp; tools</b><div class="tags"><span class="tag">Python</span><span class="tag">pandas · NumPy · SciPy</span><span class="tag">Ledoit-Wolf shrinkage</span><span class="tag">Minimum variance (SLSQP)</span><span class="tag">Risk parity (Newton)</span><span class="tag">Streamlit · Plotly</span><span class="tag">GitHub Actions</span><span class="tag">pytest · mypy</span></div></div>
+      <div class="proj"><h4>Technical details</h4><ul><li>Data layer: yfinance to a Parquet cache behind a swappable price-source interface; forward fill only for gaps of up to 5 days</li><li>Engine: signals on the last trading day of the month, execution at the next close, weight drift and turnover-based costs; a "future-poisoning" test guards against look-ahead bias</li><li>Risk parity solved with a damped Newton method on the convex formulation of Spinu (2013)</li><li>Metrics: CAGR, volatility, Sharpe, Sortino, max drawdown, tracking error, information ratio and beta vs a 60/40 benchmark</li><li>Alerts: drift above 5 points from target weights and a 6–12 month momentum ranking, sent via Telegram; holdings kept in an encrypted secret</li><li>Type hints (mypy strict), 105 pytest tests, CI on Python 3.11 and 3.13</li></ul></div>
+      <div class="proj"><h4>Selected results (Jul 2015 – Nov 2026, 10 bps costs)</h4><ul><li>Risk parity: Sharpe 0.75, max drawdown −14.9% vs −22.0% for the 60/40 benchmark</li><li>Equal weight: CAGR 6.8%, Sharpe 0.78; 100% MSCI World: CAGR 10.8% with a −33.6% drawdown</li><li>Unconstrained minimum variance holds about 90% in bonds: lowest volatility (4.2%) but lowest Sharpe (0.35), hit by the 2022 bond sell-off</li></ul></div>
+      <p class="note">No taxes or fixed broker fees; Yahoo Finance adjusted prices; a single historical period; risk-free rate set to zero. Educational project, not investment advice.</p>
+    </div>
+    <div class="actions">
+      <a class="btn alt" href="https://etf-backtester.streamlit.app/" target="_blank" rel="noopener">Live dashboard ↗</a>
+      <a class="btn" href="https://github.com/alextaf2017/etf-portfolio-backtester" target="_blank" rel="noopener">View repository ↗</a>
+    </div>
+  </article>
+  <div class="spacer"></div>
+  <article class="card more">
+    <div>
       <h3>Copernicus Earth Observation Data for Wildfire Risk Assessment</h3>
       <p class="sub">Published research · Metodi e Analisi Statistiche (MAS) 2024</p>
       <p>Analysis of the spatial distribution and environmental impact of wildfires in Italy during the 2023 summer season, using Earth Observation data from the EU Copernicus Programme (CEMS, EFFIS and Climate Data Store). Co-authored with Crescenza Calculli and Alessio Pollice.</p>
@@ -177,7 +193,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:32px 0 40px}
     <div class="interests">
       <div><b>Data Science</b><span>Exploratory analysis, predictive modelling</span></div>
       <div><b>Statistics</b><span>Inference, regression, SEM, Bayesian methods</span></div>
-      <div><b>Insurance &amp; Finance</b><span>Risk analytics, claims analysis</span></div>
+      <div><b>Insurance &amp; Finance</b><span>Risk analytics, claims analysis, portfolio backtesting</span></div>
       <div><b>Data Engineering</b><span>Lakehouse architecture, data quality, serving</span></div>
       <div><b>Artificial Intelligence</b><span>RAG, LLMs, information retrieval</span></div>
     </div>
